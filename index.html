@@ -1,125 +1,85 @@
 <!DOCTYPE html>
-
 <html lang="en">
-
 <head>
-
-  <meta charset="UTF-8">
-
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-  <title>My Website</title>
-
-  <link rel="stylesheet" href="style.css">
-
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Personal Space</title>
+  <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
 
-  <!-- Navigation Bar -->
+  <!-- Navigation -->
+  <header>
+    <nav class="navbar">
+      <a href="index.html" class="logo">MyCorner ✨</a>
+      <ul class="nav-links">
+        <li><a href="index.html" class="active">Home</a></li>
+        <li><a href="blogs.html">Daily Blogs</a></li>
+        <li><a href="captures.html">Captures</a></li>
+        <li><a href="writings.html">Writings</a></li>
+      </ul>
+    </nav>
+  </header>
 
-  <header>
+  <!-- Hero Section: Photo + About Me -->
+  <section class="hero">
+    <div class="hero-content">
+      <div class="photo-frame">
+        <!-- Upload a photo named profile.jpg to your repo, or replace with an image link -->
+        <img src="profile.jpg" alt="My Photo" onerror="this.src='https://placeholder.com'">
+      </div>
+      <div class="hero-text">
+        <span class="badge">Welcome to my world</span>
+        <h1>Hi, I'm [Your Name]</h1>
+        <p class="intro-block">
+          <strong>Who I am:</strong> A curious mind, storyteller, and everyday observer capturing life one moment at a time.
+        </p>
+        <p class="intro-block">
+          <strong>What I want:</strong> To build a peaceful corner on the internet to express my honest thoughts, learn constantly, and connect with people who enjoy real stories.
+        </p>
+        <p class="intro-block">
+          <strong>Why this website exists:</strong> Social media moves too fast. I created this personal space to keep my daily life logs, favorite photographs, and deep writings organized in one home forever.
+        </p>
+      </div>
+    </div>
+  </section>
 
-    <nav class="navbar">
+  <!-- Purpose / Explore Section (Clickable Cards) -->
+  <section class="explore-section">
+    <h2>Explore My World</h2>
+    <p class="section-subtitle">Tap any section below to jump straight into my collections.</p>
 
-      <div class="logo">MySite</div>
+    <div class="hub-grid">
+      <!-- Card 1: Daily Blogs -->
+      <a href="blogs.html" class="hub-card card-pink">
+        <div class="card-icon">📝</div>
+        <h3>My Daily Blogs</h3>
+        <p>Unfiltered updates from my day-to-day life, experiences, lessons learned, and random thoughts.</p>
+        <span class="jump-link">Read Daily Blogs &rarr;</span>
+      </a>
 
-      <ul class="nav-links">
+      <!-- Card 2: Captures -->
+      <a href="captures.html" class="hub-card card-teal">
+        <div class="card-icon">📸</div>
+        <h3>My Captures</h3>
+        <p>Snapshots of skies, streets, quiet corners, and moments through my lens.</p>
+        <span class="jump-link">View Gallery &rarr;</span>
+      </a>
 
-        <li><a href="#home">Home</a></li>
+      <!-- Card 3: Writings -->
+      <a href="writings.html" class="hub-card card-amber">
+        <div class="card-icon">✍️</div>
+        <h3>My Writings</h3>
+        <p>Poems, short stories, essays, and deep reflections written from the heart.</p>
+        <span class="jump-link">Explore Writings &rarr;</span>
+      </a>
+    </div>
+  </section>
 
-        <li><a href="#about">About</a></li>
-
-        <li><a href="#projects">Projects</a></li>
-
-        <li><a href="#contact">Contact</a></li>
-
-      </ul>
-
-    </nav>
-
-  </header>
-
-  <!-- Hero Section -->
-
-  <section id="home" class="hero">
-
-    <h1>Welcome to My Website</h1>
-
-    <p>A clean, responsive website hosted for free on GitHub Pages.</p>
-
-    <button id="cta-btn">Say Hello</button>
-
-    <p id="greeting-msg" class="hidden"></p>
-
-  </section>
-
-  <!-- About Section -->
-
-  <section id="about" class="container">
-
-    <h2>About Me</h2>
-
-    <p>This platform helps you to connect with me and know mare about my life and could access my writings and photos.</p>
-
-  </section>
-
-  <!-- Projects / Features Section -->
-
-  <section id="projects" class="container">
-
-    <h2>What You Could Find Here</h2>
-
-    <div class="card-grid">
-
-      <div class="card">
-
-        <h3>Monthly Blogs</h3>
-
-        <p>I love to share my life to people through frequent blogs </p>
-
-      </div>
-
-      <div class="card">
-
-        <h3>Writings </h3>
-
-        <p>I love to write a much and wanted that people should be accessible to it ,  this this make you my writings available .</p>
-
-      </div>
-
-      <div class="card">
-
-        <h3>Captures</h3>
-
-        <p>I don't usually capture frames but some frames are captured which you can access</p>
-
-      </div>
-
-    </div>
-
-  </section>
-
-  <!-- Contact Section -->
-
-  <section id="contact" class="container">
-
-    <h2>Get In Touch</h2>
-
-    <p>Reach out via email at <a href="mailto:vedant02411@gmail.com">vedant02411@gmail.com</a></p>
-
-  </section>
-
-  <!-- Footer -->
-
-  <footer>
-
-    <p>&copy; 2026 MySite. All rights reserved.</p>
-
-  </footer>
-
-  <script src="script.js"></script>
+  <!-- Footer -->
+  <footer>
+    <p>Made with passion &bull; &copy; 2026 [Your Name]</p>
+  </footer>
 
 </body>
-
 </html>
