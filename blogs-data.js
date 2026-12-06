@@ -1,26 +1,22 @@
-/* Clickable Blog Preview Cards (blogs.html) */
-.blog-preview-card {
-  display: block;
-  text-decoration: none;
-  background: linear-gradient(135deg, #fff1f2, #fce7f3);
-  border-left: 6px solid #ec4899;
-  padding: 1.6rem 1.8rem;
-  border-radius: 14px;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.05);
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
-}
+const myBlogs = [
+  {
+    id: 1,
+    title: "Launching My Own Website Today!",
+    date: "December 6, 2026",
+    readTime: "2 min read",
+    teaser: "Today I finally built and published my very own corner on the internet to document my days and writings...",
+    content: `Today I finally built and published my very own corner on the internet. Instead of scrolling endlessly on social media, I now have a dedicated place to document my days, share my thoughts, and publish my writings.
 
-.blog-preview-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 12px 26px rgba(236, 72, 153, 0.18);
-}
+Setting it up from my phone was a fun learning experience, and I'm excited to keep filling this space with honest stories.`
+  },
+  {
+    id: 2,
+    title: "A Quiet Evening Walk",
+    date: "December 4, 2026",
+    readTime: "3 min read",
+    teaser: "Taking a step back from screens to enjoy a peaceful evening walk and clear my head...",
+    content: `Sometimes the best ideas show up when you leave your phone in your pocket and just walk outside for thirty minutes. 
 
-.blog-preview-card h2 {
-  font-size: 1.45rem;
-  color: #111827;
-  margin-bottom: 0.45rem;
-}
-
-.blog-reader-border {
-  border-top-color: #ec4899;
-}
+Write your full daily blog post right here—no HTML tags needed!`
+  }
+];
