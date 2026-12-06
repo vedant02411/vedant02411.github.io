@@ -461,3 +461,39 @@ footer {
 .blog-reader-border {
   border-top-color: #ec4899;
 }
+/* Upcoming Blog Announcement Box */
+.upcoming-box {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  background: linear-gradient(135deg, #fdf4ff, #fae8ff);
+  border: 2px dashed #c084fc;
+  padding: 1.1rem 1.5rem;
+  border-radius: 14px;
+  margin-bottom: 1.8rem;
+  box-shadow: 0 4px 14px rgba(192, 132, 252, 0.12);
+}
+
+.upcoming-icon {
+  font-size: 1.8rem;
+}
+
+.upcoming-label {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: #9333ea;
+  margin-bottom: 0.15rem;
+}
+
+.upcoming-text p {
+  font-size: 1.05rem;
+  color: #1f2937;
+  margin: 0;
+}
+
+.upcoming-text strong {
+  color: #db2777;
+}
