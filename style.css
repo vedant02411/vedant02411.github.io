@@ -497,3 +497,299 @@ footer {
 .upcoming-text strong {
   color: #db2777;
 }
+/* Unique Scrapbook / Paper Journal Theme */
+body.journal-theme {
+  background-color: #faf7f2;
+  color: #292524;
+  background-image: radial-gradient(#e7e0d5 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+.journal-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  padding: 1rem 6%;
+  background-color: #ffffff;
+  border-bottom: 2px solid #ede6db;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.brand-title {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 1.4rem;
+  font-weight: bold;
+  color: #1c1917;
+  text-decoration: none;
+}
+
+.bookmark-links {
+  list-style: none;
+  display: flex;
+  gap: 0.75rem;
+}
+
+.bookmark-links a {
+  text-decoration: none;
+  color: #57534e;
+  font-weight: 600;
+  font-size: 0.92rem;
+  padding: 0.4rem 0.9rem;
+  border-radius: 8px;
+  background-color: #f5f0e6;
+  transition: all 0.2s ease;
+}
+
+.bookmark-links a:hover,
+.bookmark-links a.active {
+  background-color: #ea580c;
+  color: #ffffff;
+}
+
+/* Hero & Polaroid Frame */
+.journal-hero {
+  padding: 4rem 6%;
+  border-bottom: 2px dashed #e5dccb;
+}
+
+.journal-container {
+  max-width: 980px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 3rem;
+  flex-wrap: wrap;
+}
+
+.polaroid-card {
+  background: #ffffff;
+  padding: 14px 14px 22px 14px;
+  border-radius: 6px;
+  box-shadow: 0 12px 28px rgba(41, 37, 36, 0.14);
+  transform: rotate(-2.5deg);
+  margin: 0 auto;
+  border: 1px solid #ece5d8;
+}
+
+.polaroid-card img {
+  width: 215px;
+  height: 235px;
+  object-fit: cover;
+  display: block;
+  border-radius: 3px;
+}
+
+.polaroid-caption {
+  text-align: center;
+  font-family: Georgia, serif;
+  font-style: italic;
+  color: #57534e;
+  margin-top: 12px;
+  font-size: 0.95rem;
+}
+
+.journal-intro {
+  flex: 1;
+  min-width: 280px;
+}
+
+.chapter-label {
+  display: inline-block;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #ea580c;
+  margin-bottom: 0.5rem;
+}
+
+.journal-intro h1,
+.serif-heading {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 2.35rem;
+  color: #1c1917;
+  margin-bottom: 0.9rem;
+}
+
+.lead-text {
+  font-size: 1.08rem;
+  color: #44403c;
+  margin-bottom: 1.4rem;
+}
+
+/* Interactive Mood Switcher */
+.mood-widget {
+  background: #ffffff;
+  border: 1px solid #e7dfd3;
+  border-left: 5px solid #ea580c;
+  border-radius: 12px;
+  padding: 1.1rem 1.3rem;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+}
+
+.mood-prompt {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #78716c;
+  margin-bottom: 0.6rem;
+}
+
+.mood-buttons {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.75rem;
+}
+
+.mood-btn {
+  border: 1px solid #d6cec2;
+  background: #faf7f2;
+  color: #292524;
+  padding: 0.35rem 0.75rem;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.mood-btn.active,
+.mood-btn:hover {
+  background: #1c1917;
+  color: #ffffff;
+  border-color: #1c1917;
+}
+
+.mood-output {
+  font-style: italic;
+  color: #44403c;
+  font-size: 0.96rem;
+}
+
+/* Chapter Cards (Dark Text + Blue Link Only) */
+.chapters-section {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 4rem 6%;
+  text-align: center;
+}
+
+.section-sub {
+  color: #78716c;
+  margin-bottom: 2.2rem;
+}
+
+.chapter-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+  gap: 1.8rem;
+  text-align: left;
+}
+
+.chapter-card {
+  display: block;
+  text-decoration: none;
+  padding: 2rem;
+  border-radius: 16px;
+  border: 1px solid #e7dfd3;
+  box-shadow: 0 8px 20px rgba(41, 37, 36, 0.06);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.chapter-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 14px 28px rgba(41, 37, 36, 0.12);
+}
+
+.rose-paper {
+  background: linear-gradient(135deg, #fff1f2, #ffe4e6);
+  border-top: 5px solid #e11d48;
+}
+
+.saffron-paper {
+  background: linear-gradient(135deg, #fffbeb, #fef3c7);
+  border-top: 5px solid #d97706;
+}
+
+.chapter-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.8rem;
+}
+
+.chapter-num {
+  font-family: Georgia, serif;
+  font-weight: bold;
+  font-size: 0.95rem;
+  color: #78716c;
+}
+
+.chapter-emoji {
+  font-size: 1.8rem;
+}
+
+.chapter-card h3 {
+  font-family: Georgia, serif;
+  font-size: 1.45rem;
+  color: #1c1917;
+  margin-bottom: 0.5rem;
+}
+
+.chapter-card p {
+  color: #44403c;
+  font-size: 0.98rem;
+  margin-bottom: 1.3rem;
+}
+
+.blue-action-link {
+  color: #2563eb;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* Postcard Contact Box */
+.postcard-section {
+  padding: 1rem 6% 4rem;
+}
+
+.postcard-box {
+  max-width: 680px;
+  margin: 0 auto;
+  background: #ffffff;
+  border: 2px dashed #d6cec2;
+  border-radius: 16px;
+  padding: 2.2rem;
+  text-align: center;
+}
+
+.postcard-box p {
+  color: #57534e;
+  margin-bottom: 1.2rem;
+}
+
+.postcard-links {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+
+.postcard-links a {
+  color: #2563eb;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.journal-footer {
+  text-align: center;
+  padding: 2rem;
+  background-color: #1c1917;
+  color: #e7e5e4;
+  font-size: 0.9rem;
+}
