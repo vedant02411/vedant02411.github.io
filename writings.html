@@ -1,54 +1,57 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>My Writings | Vedant Kushal Patil</title>
-  <link rel="stylesheet" href="style.css?v=3">
+  <link rel="stylesheet" href="style.css?v=9">
 </head>
-<body>
+<body class="journal-theme">
 
+  <!-- Bookmark Tab Navbar -->
   <header>
-    <nav class="navbar">
-      <a href="index.html" class="logo">MyCorner ✨</a>
-      <ul class="nav-links">
+    <nav class="journal-nav">
+      <a href="index.html" class="brand-title">Vedant's Journal ✒️</a>
+      <ul class="bookmark-links">
         <li><a href="index.html">Home</a></li>
         <li><a href="blogs.html">Daily Blogs</a></li>
-        
         <li><a href="writings.html" class="active">Writings</a></li>
       </ul>
     </nav>
   </header>
 
-  <section class="page-banner banner-amber">
-    <h1>✍️ My Writings</h1>
-    <p>Tap any title below to read the complete poem, story, or reflection.</p>
+  <!-- Notebook Page Header -->
+  <section class="journal-sub-banner">
+    <span class="chapter-label">Chapter 02 &mdash; Poetry &amp; Prose</span>
+    <h1 class="serif-heading">📖 My Writings</h1>
+    <p class="section-sub">Tap any title below to read the complete poem, story, or reflection.</p>
   </section>
 
   <main class="page-container">
     <!-- View 1: List of All Writing Titles -->
     <div id="list-view">
-      <a href="index.html" class="back-btn">&larr; Back to Home</a>
+      <a href="index.html" class="blue-back-link">&larr; Back to Home</a>
       <div id="writing-list" class="writing-list"></div>
     </div>
 
     <!-- View 2: Full Writing Reader (Hidden until a title is tapped) -->
     <div id="reader-view" style="display: none;">
-      <a href="#" onclick="showList(); return false;" class="back-btn">&larr; Back to All Writings</a>
-      <article class="full-writing-box">
+      <a href="#" onclick="showList(); return false;" class="blue-back-link">&larr; Back to All Writings</a>
+      <article class="notebook-sheet saffron-sheet">
         <div class="writing-meta">
-          <span id="read-category" class="category-tag"></span>
+          <span id="read-category" class="chapter-label"></span>
           <span id="read-date" class="read-time"></span>
         </div>
-        <h1 id="read-title"></h1>
-        <hr class="divider">
-        <div id="read-body" class="full-writing-body" style="white-space: pre-line;"></div>
+        <h1 id="read-title" class="serif-heading"></h1>
+        <hr class="journal-divider">
+        <div id="read-body" class="notebook-body-text" style="white-space: pre-line;"></div>
       </article>
     </div>
   </main>
 
-  <footer>
-    <p>Made with passion &bull; &copy; 2026 Vedant Kushal Patil</p>
+  <footer class="journal-footer">
+    <p>Written &amp; maintained by Vedant Kushal Patil &bull; &copy; 2026</p>
   </footer>
 
   <script src="writings-data.js"></script>
@@ -57,20 +60,19 @@
     const listView = document.getElementById("list-view");
     const readerView = document.getElementById("reader-view");
 
-    // Build all preview cards automatically from writings-data.js
     myWritings.forEach((item) => {
       const card = document.createElement("div");
-      card.className = "writing-preview-card";
+      card.className = "journal-entry-card saffron-paper";
       card.style.cursor = "pointer";
       card.onclick = () => openWriting(item.id);
       card.innerHTML = `
         <div class="writing-meta">
-          <span class="category-tag">${item.category}</span>
+          <span class="entry-date">${item.category}</span>
           <span class="read-time">${item.readTime}</span>
         </div>
-        <h2>${item.title}</h2>
+        <h2 class="serif-card-title">${item.title}</h2>
         <p class="teaser-text">${item.teaser}</p>
-        <span class="jump-link">Read Full Writing &rarr;</span>
+        <span class="blue-action-link">Read Full Writing &rarr;</span>
       `;
       listContainer.appendChild(card);
     });
