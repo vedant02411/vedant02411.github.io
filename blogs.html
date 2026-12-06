@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Daily Blogs</title>
-  <link rel="stylesheet" href="style.css">
+  <title>Daily Blogs | Vedant Kushal Patil</title>
+  <link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
 
@@ -14,7 +14,6 @@
       <ul class="nav-links">
         <li><a href="index.html">Home</a></li>
         <li><a href="blogs.html" class="active">Daily Blogs</a></li>
-        <li><a href="captures.html">Captures</a></li>
         <li><a href="writings.html">Writings</a></li>
       </ul>
     </nav>
@@ -22,30 +21,76 @@
 
   <section class="page-banner banner-pink">
     <h1>📝 My Daily Blogs</h1>
-    <p>Thoughts, routines, and stories from my everyday journey.</p>
+    <p>Tap any post below to read the full story from my everyday journey.</p>
   </section>
 
   <main class="page-container">
-    <a href="index.html" class="back-btn">&larr; Back to Home</a>
+    <!-- View 1: List of All Blog Titles -->
+    <div id="blog-list-view">
+      <a href="index.html" class="back-btn">&larr; Back to Home</a>
+      <div id="blog-list" class="writing-list"></div>
+    </div>
 
-    <!-- Blog Post 1 -->
-    <article class="content-card border-pink">
-      <span class="date-tag">December 4, 2026</span>
-      <h2>Launching My Own Website Today!</h2>
-      <p>Today I finally built and published my very own corner on the internet. Instead of scrolling endlessly, I now have a dedicated place to document my days, share my photos, and publish my writings.</p>
-    </article>
-
-    <!-- Blog Post 2 (Copy & paste this block anytime you want to add a new blog!) -->
-    <!--article class="content-card border-pink">
-      <span class="date-tag">December 2, 2026</span>
-      <h2>A Quiet Evening Walk</h2>
-      <p>Write your second daily blog entry here. You can easily add more posts by copying this article block in <code>blogs.html</code>.</p>
-  </article-->
+    <!-- View 2: Full Blog Reader (Hidden until a title is tapped) -->
+    <div id="blog-reader-view" style="display: none;">
+      <a href="#" onclick="showBlogList(); return false;" class="back-btn">&larr; Back to All Blogs</a>
+      <article class="full-writing-box blog-reader-border">
+        <div class="writing-meta">
+          <span class="category-tag">Daily Blog</span>
+          <span id="blog-read-date" class="read-time"></span>
+        </div>
+        <h1 id="blog-read-title"></h1>
+        <hr class="divider">
+        <div id="blog-read-body" class="full-writing-body" style="white-space: pre-line;"></div>
+      </article>
+    </div>
   </main>
 
   <footer>
-    <p>Made with passion &bull; &copy; 2026 Vedant</p>
+    <p>Made with passion &bull; &copy; 2026 Vedant Kushal Patil</p>
   </footer>
+
+  <script src="blogs-data.js"></script>
+  <script>
+    const blogListContainer = document.getElementById("blog-list");
+    const blogListView = document.getElementById("blog-list-view");
+    const blogReaderView = document.getElementById("blog-reader-view");
+
+    // Build all blog preview cards automatically from blogs-data.js
+    myBlogs.forEach((post) => {
+      const card = document.createElement("div");
+      card.className = "blog-preview-card";
+      card.style.cursor = "pointer";
+      card.onclick = () => openBlog(post.id);
+      card.innerHTML = `
+        <div class="writing-meta">
+          <span class="category-tag">${post.date}</span>
+          <span class="read-time">${post.readTime}</span>
+        </div>
+        <h2>${post.title}</h2>
+        <p class="teaser-text">${post.teaser}</p>
+        <span class="jump-link">Read Full Blog &rarr;</span>
+      `;
+      blogListContainer.appendChild(card);
+    });
+
+    function openBlog(id) {
+      const post = myBlogs.find((b) => b.id === id);
+      if (!post) return;
+      document.getElementById("blog-read-date").textContent = post.date;
+      document.getElementById("blog-read-title").textContent = post.title;
+      document.getElementById("blog-read-body").textContent = post.content;
+      blogListView.style.display = "none";
+      blogReaderView.style.display = "block";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function showBlogList() {
+      blogReaderView.style.display = "none";
+      blogListView.style.display = "block";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  </script>
 
 </body>
 </html>
