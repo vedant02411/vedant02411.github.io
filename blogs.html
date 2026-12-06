@@ -28,9 +28,18 @@
     <!-- View 1: List of All Blog Titles -->
     <div id="blog-list-view">
       <a href="index.html" class="back-btn">&larr; Back to Home</a>
+            <!-- Upcoming Blog Notice Box -->
+      <div class="upcoming-box">
+        <span class="upcoming-icon">⏳</span>
+        <div class="upcoming-text">
+          <span class="upcoming-label">Up Next</span>
+          <p>Next blog coming on <strong>December 10, 2026</strong></p>
+        </div>
+      </div>
+
       <div id="blog-list" class="writing-list"></div>
     </div>
-
+ 
     <!-- View 2: Full Blog Reader (Hidden until a title is tapped) -->
     <div id="blog-reader-view" style="display: none;">
       <a href="#" onclick="showBlogList(); return false;" class="back-btn">&larr; Back to All Blogs</a>
