@@ -344,3 +344,95 @@ footer {
 .email-btn {
   background-color: #333333;
 }
+
+
+/* Clickable Writing Preview List (writings.html) */
+.writing-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.4rem;
+}
+
+.writing-preview-card {
+  display: block;
+  text-decoration: none;
+  background: linear-gradient(135deg, #fffbeb, #fef3c7);
+  border-left: 6px solid #f59e0b;
+  padding: 1.6rem 1.8rem;
+  border-radius: 14px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.05);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.writing-preview-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 26px rgba(245, 158, 11, 0.18);
+}
+
+.writing-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.4rem;
+}
+
+.read-time {
+  font-size: 0.82rem;
+  color: #6b7280;
+  font-weight: 600;
+}
+
+.writing-preview-card h2 {
+  font-size: 1.45rem;
+  color: #111827; /* Keeps title dark black, NOT blue */
+  margin-bottom: 0.45rem;
+}
+
+.teaser-text {
+  font-size: 0.98rem;
+  color: #4b5563; /* Keeps teaser description neutral dark gray */
+  margin-bottom: 1rem;
+}
+
+/* Full Writing Reading Page (writing-1.html, etc.) */
+.full-writing-box {
+  background: #ffffff;
+  padding: 2.5rem 2rem;
+  border-radius: 16px;
+  border-top: 6px solid #f59e0b;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.06);
+}
+
+.full-writing-box h1 {
+  font-size: 2rem;
+  color: #111827;
+  margin-top: 0.4rem;
+}
+
+.divider {
+  border: none;
+  border-top: 1px solid #e5e7eb;
+  margin: 1.4rem 0;
+}
+
+.full-writing-body p {
+  font-size: 1.08rem;
+  color: #1f2937;
+  line-height: 1.85;
+  margin-bottom: 1.3rem;
+}
+
+.bottom-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 1.8rem;
+}
+
+.next-btn {
+  color: #2563eb;
+  font-weight: 700;
+  text-decoration: underline;
+  margin-bottom: 1.8rem;
+}
+
