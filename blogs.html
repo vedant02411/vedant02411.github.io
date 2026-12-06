@@ -4,14 +4,15 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Daily Blogs | Vedant Kushal Patil</title>
-  <link rel="stylesheet" href="style.css?v=6">
+  <link rel="stylesheet" href="style.css?v=9">
 </head>
-<body>
+<body class="journal-theme">
 
+  <!-- Bookmark Tab Navbar -->
   <header>
-    <nav class="navbar">
-      <a href="index.html" class="logo">MyCorner ✨</a>
-      <ul class="nav-links">
+    <nav class="journal-nav">
+      <a href="index.html" class="brand-title">Vedant's Journal ✒️</a>
+      <ul class="bookmark-links">
         <li><a href="index.html">Home</a></li>
         <li><a href="blogs.html" class="active">Daily Blogs</a></li>
         <li><a href="writings.html">Writings</a></li>
@@ -19,44 +20,47 @@
     </nav>
   </header>
 
-  <section class="page-banner banner-pink">
-    <h1>📝 My Daily Blogs</h1>
-    <p>Tap any post below to read the full story from my everyday journey.</p>
+  <!-- Notebook Page Header -->
+  <section class="journal-sub-banner">
+    <span class="chapter-label">Chapter 01 &mdash; Daily Logs</span>
+    <h1 class="serif-heading">🗓️ My Daily Blogs</h1>
+    <p class="section-sub">Tap any entry below to open the full notebook page.</p>
   </section>
 
   <main class="page-container">
     <!-- View 1: List of All Blog Titles -->
     <div id="blog-list-view">
-      <a href="index.html" class="back-btn">&larr; Back to Home</a>
-            <!-- Upcoming Blog Notice Box -->
-      <div class="upcoming-box">
+      <a href="index.html" class="blue-back-link">&larr; Back to Home</a>
+
+      <!-- Upcoming Blog Notice Box (Notebook Style) -->
+      <div class="journal-upcoming-box">
         <span class="upcoming-icon">⏳</span>
         <div class="upcoming-text">
-          <span class="upcoming-label">Up Next</span>
+          <span class="chapter-label">Up Next</span>
           <p>Next blog coming on <strong>December 10, 2026</strong></p>
         </div>
       </div>
 
       <div id="blog-list" class="writing-list"></div>
     </div>
- 
+
     <!-- View 2: Full Blog Reader (Hidden until a title is tapped) -->
     <div id="blog-reader-view" style="display: none;">
-      <a href="#" onclick="showBlogList(); return false;" class="back-btn">&larr; Back to All Blogs</a>
-      <article class="full-writing-box blog-reader-border">
+      <a href="#" onclick="showBlogList(); return false;" class="blue-back-link">&larr; Back to All Blogs</a>
+      <article class="notebook-sheet rose-sheet">
         <div class="writing-meta">
-          <span class="category-tag">Daily Blog</span>
+          <span class="chapter-label">Daily Log</span>
           <span id="blog-read-date" class="read-time"></span>
         </div>
-        <h1 id="blog-read-title"></h1>
-        <hr class="divider">
-        <div id="blog-read-body" class="full-writing-body" style="white-space: pre-line;"></div>
+        <h1 id="blog-read-title" class="serif-heading"></h1>
+        <hr class="journal-divider">
+        <div id="blog-read-body" class="notebook-body-text" style="white-space: pre-line;"></div>
       </article>
     </div>
   </main>
 
-  <footer>
-    <p>Made with passion &bull; &copy; 2026 Vedant Kushal Patil</p>
+  <footer class="journal-footer">
+    <p>Written &amp; maintained by Vedant Kushal Patil &bull; &copy; 2026</p>
   </footer>
 
   <script src="blogs-data.js"></script>
@@ -65,20 +69,19 @@
     const blogListView = document.getElementById("blog-list-view");
     const blogReaderView = document.getElementById("blog-reader-view");
 
-    // Build all blog preview cards automatically from blogs-data.js
     myBlogs.forEach((post) => {
       const card = document.createElement("div");
-      card.className = "blog-preview-card";
+      card.className = "journal-entry-card rose-paper";
       card.style.cursor = "pointer";
       card.onclick = () => openBlog(post.id);
       card.innerHTML = `
         <div class="writing-meta">
-          <span class="category-tag">${post.date}</span>
+          <span class="entry-date">${post.date}</span>
           <span class="read-time">${post.readTime}</span>
         </div>
-        <h2>${post.title}</h2>
+        <h2 class="serif-card-title">${post.title}</h2>
         <p class="teaser-text">${post.teaser}</p>
-        <span class="jump-link">Read Full Blog &rarr;</span>
+        <span class="blue-action-link">Read Full Blog &rarr;</span>
       `;
       blogListContainer.appendChild(card);
     });
