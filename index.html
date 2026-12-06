@@ -1,126 +1,127 @@
+
 <!DOCTYPE html>
 <html lang="en">
-<!--head>
+<head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Vedant Kushal Patil (vedant02411) | Daily Blogs, Captures & Writings</title>
-  <meta name="description" content="Official personal website of Vedant Kushal Patil (vedant02411). Explore daily blogs, photography captures, poems, and personal writings."-->
-
-  <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Vedant Kushal Patil | Daily Blogs & Writings</title>
-  <meta name="description" content="Welcome to Vedant Kushal Patil's personal website where you can read daily blogs, poems, stories, and original writings.">
+  <title>Vedant Kushal Patil | Personal Journal & Writings</title>
+  <meta name="description" content="Welcome to Vedant Kushal Patil's personal journal on the web—filled with daily logs, honest reflections, and original writings.">
   <meta property="og:site_name" content="Vedant Kushal Patil">
-  <meta property="og:title" content="Vedant Kushal Patil | Daily Blogs & Writings">
-  <meta property="og:description" content="Welcome to Vedant Kushal Patil's personal website where you can read daily blogs, poems, stories, and original writings.">
+  <meta property="og:title" content="Vedant Kushal Patil | Personal Journal & Writings">
+  <meta property="og:description" content="Welcome to Vedant Kushal Patil's personal journal on the web—filled with daily logs, honest reflections, and original writings.">
   <meta property="og:url" content="https://github.io">
-  <link rel="stylesheet" href="style.css?v=4">
+  <link rel="stylesheet" href="style.css?v=8">
 </head>
+<body class="journal-theme">
 
-
-  <!-- Social & Search Preview Tags -->
-  <meta property="og:title" content="Vedant Kushal Patil | Blogs & Writings">
-  <meta property="og:description" content="Welcome to the personal corner of Vedant Kushal Patil. Read daily blogs, view photo captures, and explore writings.">
-  <meta property="og:image" content="https://github.io">
-  <meta property="og:url" content="https://github.io">
-  
-  <link rel="stylesheet" href="style.css">
-</head>
-
-<body>
-
-  <!-- Navigation -->
+  <!-- Bookmark Tab Navbar -->
   <header>
-    <nav class="navbar">
-      <a href="index.html" class="logo">MyCorner ✨</a>
-      <ul class="nav-links">
+    <nav class="journal-nav">
+      <a href="index.html" class="brand-title">Vedant's Journal ✒️</a>
+      <ul class="bookmark-links">
         <li><a href="index.html" class="active">Home</a></li>
         <li><a href="blogs.html">Daily Blogs</a></li>
-        
         <li><a href="writings.html">Writings</a></li>
       </ul>
     </nav>
   </header>
 
-  <!-- Hero Section: Photo + About Me -->
-  <section class="hero">
-    <!--div class="hero-content"-->
-    <div class="hero-text" data-nosnippet>
-
-      <div class="photo-frame">
-        <!-- Upload a photo named profile.jpg to your repo, or replace with an image link -->
-        <img src="profile.jpg" alt="My Photo">
+  <!-- Hero Section: Polaroid Photo + Original Story -->
+  <section class="journal-hero">
+    <div class="journal-container">
+      
+      <!-- Polaroid Photo Card -->
+      <div class="polaroid-card">
+        <img src="profile.jpg" alt="Vedant Kushal Patil">
+        <p class="polaroid-caption">Vedant &bull; 2026</p>
       </div>
-      <div class="hero-text">
-        <span class="badge">Welcome to my world</span>
+
+      <!-- Personal Story & Interactive Mood Box -->
+      <div class="journal-intro" data-nosnippet>
+        <span class="chapter-label">Chapter 01 &mdash; Welcome</span>
         <h1>Hi, I'm Vedant Kushal Patil</h1>
+        <p class="lead-text">
+          This is my quiet corner away from noisy social media feeds—a digital notebook where I document ordinary days, half-formed thoughts, and stories worth keeping.
+        </p>
 
-        <p class="intro-block">
-          <strong>Who I am:</strong> A curious mind, storyteller, and everyday observer capturing life one moment at a time.
-        </p>
-        <p class="intro-block">
-          <strong>What I want:</strong> To build a peaceful corner on the internet to express my honest thoughts, learn constantly, and connect with people who enjoy real stories.And make some online friends whom I have never meet.
-        </p>
-        <p class="intro-block">
-          <strong>Why this website exists:</strong> Social media moves too fast. I created this personal space to keep my daily life logs, favorite photographs, and deep writings organized in one home forever.
-        </p>
+        <!-- Unique Interactive Mood Switcher -->
+        <div class="mood-widget">
+          <p class="mood-prompt">Pick a vibe to see what I'm usually up to:</p>
+          <div class="mood-buttons">
+            <button class="mood-btn active" onclick="setMood('coffee', this)">☕ Morning</button>
+            <button class="mood-btn" onclick="setMood('rain', this)">🌧️ Evening</button>
+            <button class="mood-btn" onclick="setMood('night', this)">🌙 Midnight</button>
+          </div>
+          <p id="mood-display" class="mood-output">
+            Starting the day slow, jotting down ideas before the world gets loud.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Chapters / Sections Grid -->
+  <section class="chapters-section">
+    <h2 class="serif-heading">Inside This Notebook</h2>
+    <p class="section-sub">Choose a section to start reading.</p>
+
+    <div class="chapter-grid">
+      <!-- Card 1: Daily Blogs -->
+      <a href="blogs.html" class="chapter-card rose-paper">
+        <div class="chapter-top">
+          <span class="chapter-num">01</span>
+          <span class="chapter-emoji">🗓️</span>
+        </div>
+        <h3>My Daily Blogs</h3>
+        <p>Honest snapshots of my everyday routines, small lessons, and life as it happens.</p>
+        <span class="blue-action-link">Open Daily Blogs &rarr;</span>
+      </a>
+
+      <!-- Card 2: Writings -->
+      <a href="writings.html" class="chapter-card saffron-paper">
+        <div class="chapter-top">
+          <span class="chapter-num">02</span>
+          <span class="chapter-emoji">📖</span>
+        </div>
+        <h3>My Writings</h3>
+        <p>Poems, short fiction, and deeper essays crafted when words need a permanent home.</p>
+        <span class="blue-action-link">Open Writings &rarr;</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- Postcard Contact Footer -->
+  <section id="contact" class="postcard-section">
+    <div class="postcard-box">
+      <h2 class="serif-heading">Send a Postcard ✉️</h2>
+      <p>Have a thought about something you read, or just want to say hi?</p>
+      <div class="postcard-links">
+        <a href="https://instagram.com" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <span>/</span>
+        <a href="mailto:your.email@example.com">Email Me</a>
       </div>
     </div>
   </section>
 
-  <!-- Purpose / Explore Section (Clickable Cards) -->
-  <section class="explore-section">
-    <h2>Explore My World</h2>
-    <p class="section-subtitle">Tap any section below to jump straight into my collections.</p>
-
-    <div class="hub-grid">
-      <!-- Card 1: Daily Blogs -->
-      <a href="blogs.html" class="hub-card card-pink">
-        <div class="card-icon">📝</div>
-        <h3>My Daily Blogs</h3>
-        <p>Unfiltered updates from my day-to-day life, experiences, lessons learned, and random thoughts.</p>
-        <span class="jump-link">Read Daily Blogs &rarr;</span>
-      </a>
-
-      <!-- Card 2: Captures -->
-      <!--a href="captures.html" class="hub-card card-teal">
-        <div class="card-icon">📸</div>
-        <h3>My Captures</h3>
-        <p>Snapshots of skies, streets, quiet corners, and moments through my lens.</p>
-        <span class="jump-link">View Gallery &rarr;</span>
-      </a-->
-
-      <!-- Card 3: Writings -->
-      <a href="writings.html" class="hub-card card-amber">
-        <div class="card-icon">✍️</div>
-        <h3>My Writings</h3>
-        <p>Poems, short stories, essays, and deep reflections written from the heart.</p>
-        <span class="jump-link">Explore Writings &rarr;</span>
-      </a>
-    </div>
-  </section>
-  <section id="contact" class="contact-section">
-  <h2>Get in Touch</h2>
-  <p>Feel free to reach out or follow me on social media!</p>
-  
-  <div class="contact-links">
-    <!-- Instagram Link -->
-    <a href="https://www.instagram.com/vedolf_02411?evlk=bjBjaGU4cnU1Y2p6" target="_blank" rel="noopener noreferrer" class="btn instagram-btn">
-      Follow on Instagram
-    </a>
-
-    <!-- Optional Email Link -->
-    <a href="mailto:vedant02411@gmail.com" class="btn email-btn">
-      Send an Email
-    </a>
-  </div>
-  </section>
-
-  <!-- Footer -->
-  <footer>
-    <p>Made with passion &bull; &copy; 2026 Vedant</p>
+  <footer class="journal-footer">
+    <p>Written &amp; maintained by Vedant Kushal Patil &bull; &copy; 2026</p>
   </footer>
+
+  <!-- Interactive Mood Script -->
+  <script>
+    const moods = {
+      coffee: "Starting the day slow, jotting down ideas before the world gets loud.",
+      rain: "Taking evening walks, observing people, and collecting moments for my next blog.",
+      night: "Listening to calm music and turning late-night thoughts into poetry and stories."
+    };
+
+    function setMood(key, btn) {
+      document.getElementById("mood-display").textContent = moods[key];
+      document.querySelectorAll(".mood-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+    }
+  </script>
 
 </body>
 </html>
