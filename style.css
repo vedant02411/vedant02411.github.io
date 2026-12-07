@@ -889,3 +889,72 @@ body.journal-theme {
   color: #292524;
   line-height: 1.9;
 }
+/* Clean, Non-Blue Link Colors Across All Pages */
+.jump-link,
+.back-btn,
+.next-btn,
+a.jump-link,
+a.back-btn,
+a.next-btn {
+  color: #374151 !important; /* Clean dark slate instead of blue */
+  font-weight: 700;
+  text-decoration: none;
+  border-bottom: 2px solid #9ca3af;
+  padding-bottom: 2px;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.jump-link:hover,
+.back-btn:hover,
+.next-btn:hover,
+.hub-card:hover .jump-link,
+.writing-preview-card:hover .jump-link {
+  color: #111827 !important;
+  border-bottom-color: #111827;
+}
+
+/* Simple, Minimal Contact Section */
+.simple-contact {
+  max-width: 700px;
+  margin: 2rem auto 4rem;
+  padding: 2rem 1.5rem;
+  text-align: center;
+  background-color: #f9fafb;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+}
+
+.simple-contact h2 {
+  font-size: 1.5rem;
+  color: #111827;
+  margin-bottom: 0.4rem;
+}
+
+.simple-contact p {
+  color: #4b5563;
+  font-size: 0.98rem;
+  margin-bottom: 1.1rem;
+}
+
+.simple-contact-links {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.9rem;
+  font-weight: 600;
+}
+
+.simple-contact-links a {
+  color: #1f2937;
+  text-decoration: none;
+  padding: 0.45rem 1.1rem;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  background-color: #ffffff;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.simple-contact-links a:hover {
+  background-color: #f3f4f6;
+  border-color: #9ca3af;
+}
