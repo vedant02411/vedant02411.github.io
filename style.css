@@ -958,3 +958,21 @@ a.next-btn {
   background-color: #f3f4f6;
   border-color: #9ca3af;
 }
+/* Force ALL links across the entire site to be clean dark gray instead of browser blue */
+a,
+a:visited,
+a:active {
+  color: #374151 !important;
+  text-decoration: none !important;
+}
+
+a:hover {
+  color: #111827 !important;
+}
+
+/* Keep top navigation bar links crisp white */
+.navbar a,
+.navbar a:visited {
+  color: #ffffff !important;
+}
+
