@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Writings | Vedant Kushal Patil</title>
+  <link rel="stylesheet" href="style.css?v=50">
+</head>
+<body class="journal-theme">
+
+  <header>
+    <nav class="journal-nav">
+      <a href="index.html" class="brand-title">Vedant's Journal ✒️</a>
+      <ul class="bookmark-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="blogs.html">Daily Blogs</a></li>
+        <li><a href="writings.html" class="active">Writings</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="app-feed-container">
+    <!-- View 1: App Feed List -->
+    <div id="feed-view">
+      <div class="app-top-bar">
+        <a href="index.html" class="app-back-circle" title="Back to Home">&larr;</a>
+        <span class="app-page-title">My Writings</span>
+        <span style="width: 38px;"></span>
+      </div>
+
+      <div id="feed-container"></div>
+    </div>
+
+    <!-- View 2: Full Article Reader -->
+    <div id="reader-view" style="display: none;">
+      <div class="app-top-bar">
+        <a href="javascript:void(0)" onclick="closePost()" class="app-back-circle">&larr;</a>
+        <span class="app-page-title">Writing</span>
+        <span style="width: 38px;"></span>
+      </div>
+
+      <article class="reader-sheet">
+        <span id="r-tag" class="pill-tag pill-mint"></span>
+        <h1 id="r-title"></h1>
+        <div class="reader-meta-top">
+          <span id="r-time"></span>
+          <span id="r-reads" class="meta-fire"></span>
+        </div>
+
+        <div id="r-art" class="reader-banner-art"></div>
+
+        <div id="r-body" class="reader-text"></div>
+
+        <div class="reader-actions">
+          <button class="navy-pill-btn" onclick="closePost()">Back to all writings</button>
+          <button class="share-circle-btn" onclick="shareCurrent()" title="Share">🔗</button>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer class="journal-footer">
+    <p>Written &amp; maintained by Vedant Kushal Patil &bull; &copy; 2026</p>
+  </footer>
+
+  <script>
+    const postsData = [
+      {
+        tag: "Poem",
+        tagStyle: "pill-mint",
+        artStyle: "art-peach",
+        emoji: "🌅",
+        title: "Chasing Horizons",
+        time: "2 min read",
+        reads: "🔥 Featured",
+        fullText: `
+          <p>Every sunrise brings an unwritten page,<br>
+          A quiet spark on a brand-new stage.<br>
+          Hold on to the dreams that keep you awake,<br>
+          And cherish every step you choose to take.</p>
+          <p>Through crowded streets and silent skies,<br>
+          Through every doubt and every try,<br>
+          The road ahead belongs to those<br>
+          Who write their truth in verse and prose.</p>
+        `
+      },
+      {
+        tag: "Reflection",
+        tagStyle: "pill-mint",
+        artStyle: "art-sky",
+        emoji: "✍️",
+        title: "Why Words Matter",
+        time: "3 min read",
+        reads: "🔥 Essay",
+        fullText: `
+          <p>Writing slows down a busy mind. When we put feelings into sentences, chaos turns into clarity—and a fleeting thought becomes something someone else can feel years later.</p>
+          <p>You do not need fancy vocabulary to write something meaningful; you just need honesty.</p>
+        `
+      },
+      {
+        tag: "Story",
+        tagStyle: "pill-purple",
+        artStyle: "art-coral",
+        emoji: "🚂",
+        title: "The Last Train at Dusk",
+        time: "4 min read",
+        reads: "🔥 Fiction",
+        fullText: `
+          <p>The platform lights flickered on just as the evening breeze cooled the station floor. Every traveler carried a quiet story behind hurried footsteps.</p>
+          <p>Replace this text with your own short story anytime!</p>
+        `
+      }
+    ];
+
+    const feed = document.getElementById("feed-container");
+
+    postsData.forEach((post, i) => {
+      if (i === 0) {
+        feed.innerHTML += `
+          <a href="javascript:void(0)" onclick="openPost(${i})" class="featured-post-card">
+            <div class="featured-art ${post.artStyle}">${post.emoji}</div>
+            <span class="pill-tag ${post.tagStyle}">${post.tag}</span>
+            <h2>${post.title}</h2>
+            <div class="post-meta-row">
+              <span>🕒 ${post.time}</span>
+              <span class="meta-fire">${post.reads}</span>
+            </div>
+          </a>
+        `;
+      } else {
+        feed.innerHTML += `
+          <a href="javascript:void(0)" onclick="openPost(${i})" class="mini-post-card">
+            <div class="mini-thumb ${post.artStyle}">${post.emoji}</div>
+            <div class="mini-post-info">
+              <span class="pill-tag ${post.tagStyle}">${post.tag}</span>
+              <h3>${post.title}</h3>
+              <div class="post-meta-row">
+                <span>🕒 ${post.time}</span>
+                <span class="meta-fire">${post.reads}</span>
+              </div>
+            </div>
+          </a>
+        `;
+      }
+    });
+
+    let currentTitle = "";
+
+    function openPost(i) {
+      const post = postsData[i];
+      currentTitle = post.title;
+      document.getElementById("r-tag").textContent = post.tag;
+      document.getElementById("r-tag").className = "pill-tag " + post.tagStyle;
+      document.getElementById("r-title").textContent = post.title;
+      document.getElementById("r-time").textContent = "🕒 " + post.time;
+      document.getElementById("r-reads").textContent = post.reads;
+      document.getElementById("r-art").className = "reader-banner-art " + post.artStyle;
+      document.getElementById("r-art").textContent = post.emoji;
+      document.getElementById("r-body").innerHTML = post.fullText;
+
+      document.getElementById("feed-view").style.display = "none";
+      document.getElementById("reader-view").style.display = "block";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function closePost() {
+      document.getElementById("reader-view").style.display = "none";
+      document.getElementById("feed-view").style.display = "block";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function shareCurrent() {
+      if (navigator.share) {
+        navigator.share({ title: currentTitle, url: window.location.href });
+      } else {
+        navigator.clipboard.writeText(window.location.href);
+        alert("Link copied!");
+      }
+    }
+  </script>
+
+</body>
+</html>

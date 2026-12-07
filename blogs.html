@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Daily Blogs | Vedant Kushal Patil</title>
+  <link rel="stylesheet" href="style.css?v=50">
+</head>
+<body class="journal-theme">
+
+  <header>
+    <nav class="journal-nav">
+      <a href="index.html" class="brand-title">Vedant's Journal ✒️</a>
+      <ul class="bookmark-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="blogs.html" class="active">Daily Blogs</a></li>
+        <li><a href="writings.html">Writings</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="app-feed-container">
+    <!-- View 1: App Feed List -->
+    <div id="feed-view">
+      <div class="app-top-bar">
+        <a href="index.html" class="app-back-circle" title="Back to Home">&larr;</a>
+        <span class="app-page-title">Daily Blogs</span>
+        <span style="width: 38px;"></span>
+      </div>
+
+      <div id="feed-container"></div>
+    </div>
+
+    <!-- View 2: Full Blog Reader -->
+    <div id="reader-view" style="display: none;">
+      <div class="app-top-bar">
+        <a href="javascript:void(0)" onclick="closePost()" class="app-back-circle">&larr;</a>
+        <span class="app-page-title">Blog Entry</span>
+        <span style="width: 38px;"></span>
+      </div>
+
+      <article class="reader-sheet">
+        <span id="r-tag" class="pill-tag pill-coral"></span>
+        <h1 id="r-title"></h1>
+        <div class="reader-meta-top">
+          <span id="r-time"></span>
+          <span id="r-reads" class="meta-fire"></span>
+        </div>
+
+        <div id="r-art" class="reader-banner-art"></div>
+
+        <div id="r-body" class="reader-text"></div>
+
+        <div class="reader-actions">
+          <button class="navy-pill-btn" onclick="closePost()">Back to all blogs</button>
+          <button class="share-circle-btn" onclick="shareCurrent()" title="Share">🔗</button>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer class="journal-footer">
+    <p>Written &amp; maintained by Vedant Kushal Patil &bull; &copy; 2026</p>
+  </footer>
+
+  <script>
+    const postsData = [
+      {
+        tag: "Milestone",
+        tagStyle: "pill-coral",
+        artStyle: "art-coral",
+        emoji: "🚀",
+        title: "Launching My Own Website Today!",
+        time: "Dec 7, 2026",
+        reads: "🔥 Latest",
+        fullText: `
+          <p>Today I finally built and published my very own corner on the internet. Instead of scrolling endlessly on social media, I now have a peaceful place to document my days and share my writings.</p>
+          <p>More daily logs and stories coming soon!</p>
+        `
+      },
+      {
+        tag: "Daily Life",
+        tagStyle: "pill-mint",
+        artStyle: "art-peach",
+        emoji: "🌆",
+        title: "A Quiet Evening Walk",
+        time: "Dec 5, 2026",
+        reads: "🔥 Journal",
+        fullText: `
+          <p>Stepping away from screens for an hour in the evening always clears my head. Watching the sky change colors reminds me how important it is to slow down and notice small moments.</p>
+        `
+      }
+    ];
+
+    const feed = document.getElementById("feed-container");
+
+    postsData.forEach((post, i) => {
+      if (i === 0) {
+        feed.innerHTML += `
+          <a href="javascript:void(0)" onclick="openPost(${i})" class="featured-post-card">
+            <div class="featured-art ${post.artStyle}">${post.emoji}</div>
+            <span class="pill-tag ${post.tagStyle}">${post.tag}</span>
+            <h2>${post.title}</h2>
+            <div class="post-meta-row">
+              <span>🕒 ${post.time}</span>
+              <span class="meta-fire">${post.reads}</span>
+            </div>
+          </a>
+        `;
+      } else {
+        feed.innerHTML += `
+          <a href="javascript:void(0)" onclick="openPost(${i})" class="mini-post-card">
+            <div class="mini-thumb ${post.artStyle}">${post.emoji}</div>
+            <div class="mini-post-info">
+              <span class="pill-tag ${post.tagStyle}">${post.tag}</span>
+              <h3>${post.title}</h3>
+              <div class="post-meta-row">
+                <span>🕒 ${post.time}</span>
+                <span class="meta-fire">${post.reads}</span>
+              </div>
+            </div>
+          </a>
+        `;
+      }
+    });
+
+    let currentTitle = "";
+
+    function openPost(i) {
+      const post = postsData[i];
+      currentTitle = post.title;
+      document.getElementById("r-tag").textContent = post.tag;
+      document.getElementById("r-tag").className = "pill-tag " + post.tagStyle;
+      document.getElementById("r-title").textContent = post.title;
+      document.getElementById("r-time").textContent = "🕒 " + post.time;
+      document.getElementById("r-reads").textContent = post.reads;
+      document.getElementById("r-art").className = "reader-banner-art " + post.artStyle;
+      document.getElementById("r-art").textContent = post.emoji;
+      document.getElementById("r-body").innerHTML = post.fullText;
+
+      document.getElementById("feed-view").style.display = "none";
+      document.getElementById("reader-view").style.display = "block";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function closePost() {
+      document.getElementById("reader-view").style.display = "none";
+      document.getElementById("feed-view").style.display = "block";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function shareCurrent() {
+      if (navigator.share) {
+        navigator.share({ title: currentTitle, url: window.location.href });
+      } else {
+        navigator.clipboard.writeText(window.location.href);
+        alert("Link copied!");
+      }
+    }
+  </script>
+
+</body>
+</html>
