@@ -241,6 +241,7 @@ a:active {
 }
 
 /* ===== 4. 3D Page-Flip Chapter Cards ===== */
+/* ===== 4. 3D Page-Flip Chapter Cards ===== */
 .chapters-section {
   max-width: 960px;
   margin: 0 auto;
@@ -465,96 +466,206 @@ a:active {
 .mini-thumb {
   flex: 0 0 76px;
   height: 76px;
-margin-top: 1.4rem;
+  border-radius: 10px;
+  border: 1.5px solid #23201d;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
 }
+
+.mini-post-info {
+  flex: 1;
+}
+
+.mini-post-info h3 {
+  font-family: "Lora", Georgia, serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.35;
+  margin-bottom: 0.35rem;
+}
+
+.post-meta-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+  font-weight: 700;
+}
+
+.meta-fire {
+  color: #d90429;
+}
+
+/* Full Lined Notebook Reading Sheet with Page-Turn Entrance */
+@keyframes pageTurnIn {
+  0% {
+    opacity: 0;
+    transform: perspective(1400px) rotateY(-35deg);
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(1400px) rotateY(0deg);
+  }
+}
+
+.reader-sheet {
+  background-color: var(--paper-cream);
+  background-image:
+    linear-gradient(90deg, transparent 42px, var(--margin-red) 42px, var(--margin-red) 44px, transparent 44px),
+    repeating-linear-gradient(transparent, transparent 27px, var(--paper-lines) 28px);
+  border-radius: 4px 20px 20px 4px;
+  padding: 1.8rem 1.8rem 2rem 3.6rem;
+  border: 2px solid #23201d;
+  border-left: 10px solid #23201d;
+  box-shadow: 6px 8px 0 rgba(35, 32, 29, 0.16);
+  transform-origin: left center;
+  animation: pageTurnIn 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.reader-sheet h1 {
+  font-family: "Lora", Georgia, serif;
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 1.3;
+  margin-bottom: 0.6rem;
+}
+
+.reader-meta-top {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+  font-weight: 700;
+  margin-bottom: 1.1rem;
+}
+
+.reader-banner-art {
+  width: 100%;
+  height: 185px;
+  border-radius: 12px;
+  border: 1.5px solid #23201d;
+  margin-bottom: 1.2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 3.6rem;
+}
+
+.reader-text p {
+  font-size: 1.02rem;
+  color: var(--ink-dark);
+  line-height: 28px;
+  margin-bottom: 28px;
+}
+
+.reader-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin-top: 1.4rem;
+}
+
 .navy-pill-btn {
-flex: 1;
-background: var(--ink-dark);
-color: #ffffff !important;
-border: 2px solid #23201d;
-border-radius: 30px;
-padding: 0.85rem 1.5rem;
-font-size: 0.95rem;
-font-weight: 700;
-text-align: center;
-cursor: pointer;
+  flex: 1;
+  background: var(--ink-dark);
+  color: #ffffff !important;
+  border: 2px solid #23201d;
+  border-radius: 30px;
+  padding: 0.85rem 1.5rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-align: center;
+  cursor: pointer;
 }
+
 .navy-pill-btn:hover {
-background: var(--tab-mint);
-color: var(--ink-dark) !important;
+  background: var(--tab-mint);
+  color: var(--ink-dark) !important;
 }
+
 .share-circle-btn {
-width: 46px;
-height: 46px;
-border-radius: 50%;
-background: #ffffff;
-border: 2px solid #23201d;
-display: inline-flex;
-align-items: center;
-justify-content: center;
-font-size: 1.1rem;
-cursor: pointer;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 2px solid #23201d;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  cursor: pointer;
 }
+
 /* ===== 6. Contact Note & Leather Footer ===== */
 .simple-contact {
-max-width: 680px;
-margin: 1.5rem auto 3.5rem;
-padding: 2rem 1.5rem;
-text-align: center;
-background: var(--paper-cream);
-border: 2px solid #23201d;
-border-radius: 16px;
-box-shadow: 5px 6px 0 #23201d;
+  max-width: 680px;
+  margin: 1.5rem auto 3.5rem;
+  padding: 2rem 1.5rem;
+  text-align: center;
+  background: var(--paper-cream);
+  border: 2px solid #23201d;
+  border-radius: 16px;
+  box-shadow: 5px 6px 0 #23201d;
 }
+
 .simple-contact h2 {
-font-family: "Lora", Georgia, serif;
-font-size: 1.45rem;
-margin-bottom: 0.35rem;
+  font-family: "Lora", Georgia, serif;
+  font-size: 1.45rem;
+  margin-bottom: 0.35rem;
 }
+
 .simple-contact p {
-color: var(--ink-muted);
-font-size: 0.95rem;
-margin-bottom: 1.1rem;
+  color: var(--ink-muted);
+  font-size: 0.95rem;
+  margin-bottom: 1.1rem;
 }
+
 .simple-contact-links {
-display: flex;
-justify-content: center;
-gap: 0.8rem;
-flex-wrap: wrap;
+  display: flex;
+  justify-content: center;
+  gap: 0.8rem;
+  flex-wrap: wrap;
 }
+
 .simple-contact-links a {
-font-weight: 700;
-font-size: 0.9rem;
-padding: 0.5rem 1.2rem;
-border: 1.5px solid #23201d;
-border-radius: 20px;
-background-color: var(--tab-peach);
+  font-weight: 700;
+  font-size: 0.9rem;
+  padding: 0.5rem 1.2rem;
+  border: 1.5px solid #23201d;
+  border-radius: 20px;
+  background-color: var(--tab-peach);
 }
+
 .simple-contact-links a:hover {
-background-color: var(--ink-dark);
-color: #ffffff !important;
+  background-color: var(--ink-dark);
+  color: #ffffff !important;
 }
+
 .journal-footer,
 footer {
-background-color: #23201d !important;
-text-align: center;
-padding: 2.2rem 1.5rem;
-border-top: 3px solid #000000;
+  background-color: #23201d !important;
+  text-align: center;
+  padding: 2.2rem 1.5rem;
+  border-top: 3px solid #000000;
 }
+
 .journal-footer p,
 footer p {
-color: #fdfbf7 !important;
-font-size: 0.9rem;
+  color: #fdfbf7 !important;
+  font-size: 0.9rem;
 }
+
 /* Mobile spacing adjustment for margin line */
 @media (max-width: 640px) {
-.journal-hero {
-margin: 1rem;
-padding: 2rem 1.5rem 2rem 2.2rem;
-background-image: repeating-linear-gradient(transparent, transparent 27px, var(--paper-lines) 28px);
-}
-.reader-sheet {
-padding: 1.4rem 1.2rem 1.6rem 1.5rem;
-background-image: repeating-linear-gradient(transparent, transparent 27px, var(--paper-lines) 28px);
-}
+  .journal-hero {
+    margin: 1rem;
+    padding: 2rem 1.5rem 2rem 2.2rem;
+    background-image: repeating-linear-gradient(transparent, transparent 27px, var(--paper-lines) 28px);
+  }
+  .reader-sheet {
+    padding: 1.4rem 1.2rem 1.6rem 1.5rem;
+    background-image: repeating-linear-gradient(transparent, transparent 27px, var(--paper-lines) 28px);
+  }
 }
