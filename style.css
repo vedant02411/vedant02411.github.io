@@ -69,6 +69,37 @@ footer:last-child {
     margin-bottom: 0;
 }
 
+/* Remove vertical notebook margin line from blog reader */
+
+.reader-sheet {
+    background-image: repeating-linear-gradient(
+        transparent,
+        transparent 27px,
+        var(--paper-lines) 28px
+    ) !important;
+}
+
+/* ===== FIX HUGE GAP ABOVE FOOTER ON DESKTOP ===== */
+
+body {
+    display: block !important;
+}
+
+footer,
+.journal-footer {
+    margin-top: 2rem !important;
+    margin-bottom: 0 !important;
+}
+
+/* Desktop spacing */
+@media (min-width: 768px) {
+    footer,
+    .journal-footer {
+        margin-top: 1.5rem !important;
+    }
+}
+
+
 /* ===== 2. Notebook Header & Folder Tabs ===== */
 .journal-nav {
   display: flex;
