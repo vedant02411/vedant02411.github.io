@@ -1520,3 +1520,47 @@ footer {
     padding-left: .75rem;
   }
 }
+/* ===== SPOTIFY MUSIC CARD ===== */
+
+.spotify-card {
+    border-left: 8px solid #1DB954;
+    background-color: #fdfbf7;
+    background-image:
+        repeating-linear-gradient(
+            transparent,
+            transparent 27px,
+            #eaeff7 28px
+        );
+}
+
+.spotify-card .chapter-num {
+    background: #c8e6ce;
+}
+
+.spotify-card:hover {
+    border-left-color: #1DB954;
+}
+
+.spotify-button {
+    background: #1DB954;
+    color: #102417 !important;
+    border-radius: 25px;
+    transition: 0.3s ease;
+}
+
+.spotify-button:hover {
+    background: #169c46;
+    color: white !important;
+}
+
+.spotify-card h3 {
+    color: #23201d;
+}
+
+/* Mobile adjustment */
+@media (max-width: 640px) {
+    .spotify-card {
+        width: 100%;
+        min-width: 0;
+    }
+}
